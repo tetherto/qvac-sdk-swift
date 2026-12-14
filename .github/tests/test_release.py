@@ -36,6 +36,7 @@ class ReleaseTests(unittest.TestCase):
         self.env = {"PATH": os.environ["PATH"], "HOME": str(self.root),
                     "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",
                     "GH_TOKEN": "fixture-token", "GITHUB_REPOSITORY": REPOSITORY,
+                    "GITHUB_REF": "refs/heads/main",
                     "GITHUB_STEP_SUMMARY": str(self.root / "summary")}
         self.git("init", "--bare", str(self.remote))
         self.git("init", "-b", "main", str(self.repo))
@@ -304,16 +305,15 @@ class ReleaseTests(unittest.TestCase):
         self.assertTrue(self.git("ls-tree", self.branch_sha(), "build.sh").startswith("100755"))
         self.assert_protected_refs()
 
-    def test_unmerged_event_fails_before_package_or_draft(self):
-        self.flow().prepare()
-        self.set_pr()
+    def test_non_main_dispatch_is_rejected(self):
         event = self.root / "event.json"
-        event.write_text(json.dumps({"action": "closed", "pull_request": {"number": 7}}))
-        os.environ.update(GITHUB_EVENT_NAME="pull_request", GITHUB_EVENT_PATH=str(event),
+        event.write_text(json.dumps({"inputs": {"version": VERSION}}))
+        os.environ.update(GITHUB_EVENT_NAME="workflow_dispatch", GITHUB_REF="refs/heads/" + BRANCH, GITHUB_EVENT_PATH=str(event),
                           GITHUB_OUTPUT=str(self.root / "outputs"))
         with self.assertRaises(self.module.ReleaseError):
             self.module.resolve_inputs()
         self.assertFalse((self.root / "outputs").exists())
+        self.assertEqual(self.calls, [])
         self.assert_protected_refs()
 
     def test_ignored_archive_file_is_in_release_tree(self):
@@ -351,16 +351,26 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(len(self.releases), 1)
         self.assertEqual(self.git("--git-dir", str(self.remote), "rev-parse", "refs/tags/" + VERSION), self.merged)
 
-    def test_merged_event_resolves_draft_inputs(self):
-        self.flow().prepare()
-        self.merge()
+    def test_dispatch_from_main_resolves_version(self):
         event = self.root / "event.json"
         output = self.root / "outputs"
-        event.write_text(json.dumps({"action": "closed", "pull_request": {"number": 7}}))
-        os.environ.update(GITHUB_EVENT_NAME="pull_request", GITHUB_EVENT_PATH=str(event), GITHUB_OUTPUT=str(output))
+        event.write_text(json.dumps({"inputs": {"version": VERSION}}))
+        os.environ.update(GITHUB_EVENT_NAME="workflow_dispatch", GITHUB_EVENT_PATH=str(event), GITHUB_OUTPUT=str(output))
         self.module.resolve_inputs()
-        self.assertEqual(output.read_text(), "version=1.2.3\nmode=draft\npr_number=7\n")
+        self.assertEqual(output.read_text(), "version=1.2.3\n")
+        self.assertEqual(self.calls, [])
         self.assertEqual(self.releases, [])
+        self.assert_protected_refs()
+
+    def test_second_prepare_after_merge_creates_draft_without_ref_push(self):
+        self.flow().prepare()
+        self.merge()
+        self.calls.clear()
+        result = self.flow().prepare()
+        self.assertEqual(result["state"], "draft")
+        self.assertEqual(result["sha"], self.merged)
+        self.assertEqual(len(self.releases), 1)
+        self.assertFalse(any(c[:2] in (["git", "push"], ["gh", "pr"]) for c in self.calls))
         self.assert_protected_refs()
 
     def test_dispatch_rejects_version_injection(self):
@@ -373,17 +383,18 @@ class ReleaseTests(unittest.TestCase):
         self.assertFalse(output.exists())
         self.assertEqual(self.calls, [])
 
-    def test_merged_fork_event_is_rejected(self):
-        self.flow().prepare()
-        self.merge()
-        self.prs[0]["head"]["repo"]["full_name"] = "attacker/qvac-sdk-swift"
+    def test_pull_request_events_are_rejected(self):
         event = self.root / "event.json"
         output = self.root / "outputs"
-        event.write_text(json.dumps({"action": "closed", "pull_request": {"number": 7}}))
-        os.environ.update(GITHUB_EVENT_NAME="pull_request", GITHUB_EVENT_PATH=str(event), GITHUB_OUTPUT=str(output))
-        with self.assertRaises(self.module.ReleaseError):
-            self.module.resolve_inputs()
+        event.write_text(json.dumps({"action": "closed", "pull_request": {"number": 7, "merged": True}}))
+        os.environ.update(GITHUB_EVENT_PATH=str(event), GITHUB_OUTPUT=str(output))
+        for name in ("pull_request", "pull_request_target"):
+            with self.subTest(event=name):
+                os.environ["GITHUB_EVENT_NAME"] = name
+                with self.assertRaises(self.module.ReleaseError):
+                    self.module.resolve_inputs()
         self.assertFalse(output.exists())
+        self.assertEqual(self.calls, [])
         self.assertEqual(self.releases, [])
         self.assert_protected_refs()
 

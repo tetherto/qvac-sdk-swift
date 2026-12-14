@@ -185,7 +185,8 @@ class Flow:
         else:
             body = self.repo.parent / "release-pr-body.md"
             body.write_text("Verified Swift package from " + SOURCE_REPOSITORY + "@" + self.source +
-                            ".\n\nThe release team must review and merge this PR. After merge, the workflow prepares a draft on the merged commit; the release team publishes it.\n\nSource: " + SOURCE_REPOSITORY + "@" + self.source + "\n")
+                            ".\n\nThe release team must review and merge this PR, then dispatch Release again from main with version " + self.version +
+                            " to prepare a draft on the merged commit. The release team publishes the draft.\n\nSource: " + SOURCE_REPOSITORY + "@" + self.source + "\n")
             url = command(["gh", "pr", "create", "--repo", REPOSITORY, "--base", "main", "--head", self.branch,
                            "--title", "Release " + self.version, "--body-file", str(body)])
         require(re.fullmatch(r"https://github\.com/tetherto/qvac-sdk-swift/pull/[0-9]+", url) is not None, "unexpected PR URL")
@@ -227,29 +228,22 @@ class Flow:
 
 def resolve_inputs():
     require(os.environ.get("GITHUB_REPOSITORY") == REPOSITORY, "unexpected repository")
+    require(os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch", "only workflow_dispatch is supported")
+    require(os.environ.get("GITHUB_REF") == "refs/heads/main", "release preparation must run from main")
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
-    if os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch":
-        version, number, mode = event["inputs"]["version"], "", "prepare"
-    else:
-        require(os.environ["GITHUB_EVENT_NAME"] == "pull_request" and event["action"] == "closed", "unexpected event")
-        number = event["pull_request"]["number"]
-        require(type(number) is int and number > 0, "invalid PR number")
-        pr = api("repos/" + REPOSITORY + "/pulls/" + str(number))
-        version = pr["head"]["ref"].removeprefix("release/")
-        validate_pr(pr, version)
-        require(pr.get("merged") is True and pr.get("merged_at"), "PR is not merged")
-        mode = "draft"
+    version = event["inputs"]["version"]
     require(VERSION_RE.fullmatch(version) is not None, "version must be x.y.z")
     with Path(os.environ["GITHUB_OUTPUT"]).open("a") as output:
-        output.write("version=" + version + "\nmode=" + mode + "\npr_number=" + str(number) + "\n")
+        output.write("version=" + version + "\n")
 
 
 def main():
+    require(len(sys.argv) == 2 and sys.argv[1] in ("resolve", "prepare"), "expected resolve or prepare")
     if sys.argv[1] == "resolve":
         resolve_inputs()
         return
     flow = Flow(Path.cwd(), Path.cwd().parent / "package", os.environ["VERSION"], os.environ["COMMIT"])
-    result = flow.prepare() if sys.argv[1] == "prepare" else flow.draft(int(os.environ["PR_NUMBER"]))
+    result = flow.prepare()
     with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as summary:
         summary.write("## Swift " + flow.version + "\n\n" + result["state"] + ": " + result.get("url", "") +
                       "\n\nCommit: `" + result["sha"] + "`\n\nThe release team must verify the version and merged commit before publishing.\n")

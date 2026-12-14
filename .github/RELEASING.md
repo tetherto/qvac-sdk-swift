@@ -13,8 +13,8 @@ Apply the companion `github-ops` protections before using this workflow:
 - Only `qvac-internal-release` can create tags. Tag updates and deletion are
   blocked in a separate ruleset with no bypass.
 - Remove the release App installation and its environment-secret declarations.
-- Allow `workflow_dispatch` and `pull_request` events only for the release
-  team. The workflow handles only closed, merged, same-repository `release/x.y.z` PRs.
+- Allow only `workflow_dispatch` events started by the release team. Both
+  release preparation runs are dispatched from `main`.
 - In this repository's Actions settings, enable **Allow GitHub Actions to create
   and approve pull requests**. Organisation/enterprise policy must permit it.
   Keep default token permissions read-only; this workflow explicitly grants
@@ -35,10 +35,15 @@ self-review, and permits only `main`. No long-lived release key is used.
 3. Review the package and provenance; merge using the normal release-team process.
    Merge, squash and rebase merges are supported when the merged package matches
    the verified archive. Do not edit package contents outside the source release.
-4. The merged-PR event starts the workflow again. Approve the `release` environment.
-   It re-verifies the package, compares both the reviewed head and merged commit,
-   and creates a draft whose target is the full merged SHA. A manual dispatch of
-   the same version can recover a failed draft-preparation run.
+4. Dispatch **Release** again from `main` with the **same version**, then approve
+   the `release` environment. The workflow finds the merged, same-repository
+   release PR, re-verifies the package, compares both the reviewed head and merged
+   commit, and creates a draft targeting the full merged SHA. Repeating this
+   dispatch reuses a matching draft or recovers a failed preparation run.
+
+There is no PR-triggered run. GitHub evaluates environment branch rules for PR
+events against `refs/pull/<n>/merge`, which the main-only environment intentionally
+rejects. The second dispatch preserves that restriction and its approval gate.
 
 ## Verify and publish
 

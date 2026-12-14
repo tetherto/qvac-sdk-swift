@@ -1,8 +1,8 @@
 name: Release
 
-# Prepare a verified release PR; after the release team merges it, prepare a
-# draft on the exact merged SHA. Only the release team publishes the draft and
-# creates its tag. All code executes from main, never from the PR or package.
+# Dispatch from main to prepare a verified release PR. After the release team
+# merges it, dispatch the same version again to prepare a draft on the merged
+# SHA. The release team publishes it. All code executes from main.
 on:
   workflow_dispatch:
     inputs:
@@ -10,9 +10,6 @@ on:
         description: "SDK version, x.y.z; tetherto/qvac must have the sdk-v<version> release"
         required: true
         type: string
-  pull_request:
-    types: [closed]
-    branches: [main]
 
 permissions:
   contents: read
@@ -30,10 +27,8 @@ jobs:
     name: Prepare release
     if: >-
       github.repository == 'tetherto/qvac-sdk-swift' &&
-      (github.event_name == 'workflow_dispatch' ||
-       (github.event.pull_request.merged == true &&
-        github.event.pull_request.head.repo.full_name == github.repository &&
-        startsWith(github.event.pull_request.head.ref, 'release/')))
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: release
@@ -123,6 +118,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.release.outputs.version }}
           COMMIT: ${{ steps.source.outputs.commit }}
-          PR_NUMBER: ${{ steps.release.outputs.pr_number }}
-          MODE: ${{ steps.release.outputs.mode }}
-        run: python3 .github/scripts/release.py "$MODE"
+        run: python3 .github/scripts/release.py prepare
