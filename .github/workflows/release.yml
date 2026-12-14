@@ -10,7 +10,7 @@ on:
         description: "SDK version, x.y.z; tetherto/qvac must have the sdk-v<version> release"
         required: true
         type: string
-  pull_request_target:
+  pull_request:
     types: [closed]
     branches: [main]
 

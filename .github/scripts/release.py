@@ -231,7 +231,7 @@ def resolve_inputs():
     if os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch":
         version, number, mode = event["inputs"]["version"], "", "prepare"
     else:
-        require(os.environ["GITHUB_EVENT_NAME"] == "pull_request_target" and event["action"] == "closed", "unexpected event")
+        require(os.environ["GITHUB_EVENT_NAME"] == "pull_request" and event["action"] == "closed", "unexpected event")
         number = event["pull_request"]["number"]
         require(type(number) is int and number > 0, "invalid PR number")
         pr = api("repos/" + REPOSITORY + "/pulls/" + str(number))

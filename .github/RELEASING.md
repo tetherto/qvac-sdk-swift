@@ -13,8 +13,8 @@ Apply the companion `github-ops` protections before using this workflow:
 - Only `qvac-internal-release` can create tags. Tag updates and deletion are
   blocked in a separate ruleset with no bypass.
 - Remove the release App installation and its environment-secret declarations.
-- Allow `workflow_dispatch` and `pull_request_target` events only for the release
-  team. The workflow handles only merged, same-repository `release/x.y.z` PRs.
+- Allow `workflow_dispatch` and `pull_request` events only for the release
+  team. The workflow handles only closed, merged, same-repository `release/x.y.z` PRs.
 - In this repository's Actions settings, enable **Allow GitHub Actions to create
   and approve pull requests**. Organisation/enterprise policy must permit it.
   Keep default token permissions read-only; this workflow explicitly grants

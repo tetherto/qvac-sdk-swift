@@ -309,7 +309,7 @@ class ReleaseTests(unittest.TestCase):
         self.set_pr()
         event = self.root / "event.json"
         event.write_text(json.dumps({"action": "closed", "pull_request": {"number": 7}}))
-        os.environ.update(GITHUB_EVENT_NAME="pull_request_target", GITHUB_EVENT_PATH=str(event),
+        os.environ.update(GITHUB_EVENT_NAME="pull_request", GITHUB_EVENT_PATH=str(event),
                           GITHUB_OUTPUT=str(self.root / "outputs"))
         with self.assertRaises(self.module.ReleaseError):
             self.module.resolve_inputs()
@@ -357,7 +357,7 @@ class ReleaseTests(unittest.TestCase):
         event = self.root / "event.json"
         output = self.root / "outputs"
         event.write_text(json.dumps({"action": "closed", "pull_request": {"number": 7}}))
-        os.environ.update(GITHUB_EVENT_NAME="pull_request_target", GITHUB_EVENT_PATH=str(event), GITHUB_OUTPUT=str(output))
+        os.environ.update(GITHUB_EVENT_NAME="pull_request", GITHUB_EVENT_PATH=str(event), GITHUB_OUTPUT=str(output))
         self.module.resolve_inputs()
         self.assertEqual(output.read_text(), "version=1.2.3\nmode=draft\npr_number=7\n")
         self.assertEqual(self.releases, [])
@@ -372,6 +372,20 @@ class ReleaseTests(unittest.TestCase):
             self.module.resolve_inputs()
         self.assertFalse(output.exists())
         self.assertEqual(self.calls, [])
+
+    def test_merged_fork_event_is_rejected(self):
+        self.flow().prepare()
+        self.merge()
+        self.prs[0]["head"]["repo"]["full_name"] = "attacker/qvac-sdk-swift"
+        event = self.root / "event.json"
+        output = self.root / "outputs"
+        event.write_text(json.dumps({"action": "closed", "pull_request": {"number": 7}}))
+        os.environ.update(GITHUB_EVENT_NAME="pull_request", GITHUB_EVENT_PATH=str(event), GITHUB_OUTPUT=str(output))
+        with self.assertRaises(self.module.ReleaseError):
+            self.module.resolve_inputs()
+        self.assertFalse(output.exists())
+        self.assertEqual(self.releases, [])
+        self.assert_protected_refs()
 
 
 if __name__ == "__main__":
