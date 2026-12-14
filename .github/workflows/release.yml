@@ -1,14 +1,8 @@
 name: Release
 
-# Publishes the Swift package that tetherto/qvac attaches to its sdk-v<version>
-# release. The run downloads qvac-sdk-swift-<version>.zip, checks it against the
-# release's SHA256SUMS and the build provenance attestation from qvac's
-# publish-swift.yml run on the sdk-v<version> tag's commit, then commits its
-# contents to main as "Release <version>"
-# with a "Source: tetherto/qvac@<commit>" trailer and tags <version>. A version
-# already tagged from the same commit is left as it is; one tagged from another
-# commit fails the run.
-
+# Prepare a verified release PR; after the release team merges it, prepare a
+# draft on the exact merged SHA. Only the release team publishes the draft and
+# creates its tag. All code executes from main, never from the PR or package.
 on:
   workflow_dispatch:
     inputs:
@@ -16,6 +10,9 @@ on:
         description: "SDK version, x.y.z; tetherto/qvac must have the sdk-v<version> release"
         required: true
         type: string
+  pull_request_target:
+    types: [closed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -30,21 +27,20 @@ env:
 
 jobs:
   release:
-    name: Publish ${{ inputs.version }}
+    name: Prepare release
+    if: >-
+      github.repository == 'tetherto/qvac-sdk-swift' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.pull_request.merged == true &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        startsWith(github.event.pull_request.head.ref, 'release/')))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: release
+    permissions:
+      contents: write # Prepare branches/drafts; rulesets separately protect tags and main.
+      pull-requests: write # Open the release PR; review and merge remain manual.
     steps:
-      - name: Validate the version
-        shell: bash
-        env:
-          VERSION: ${{ inputs.version }}
-        run: |
-          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "::error::version must be x.y.z, got '$VERSION'"
-            exit 1
-          fi
-
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # 6.0.2
         with:
           ref: main
@@ -53,34 +49,29 @@ jobs:
           persist-credentials: false
           path: repo
 
+      - name: Resolve release inputs
+        id: release
+        working-directory: repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/release.py resolve
+
       - name: Resolve the source commit
         id: source
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ inputs.version }}
+          VERSION: ${{ steps.release.outputs.version }}
         run: |
           set -euo pipefail
           commit=$(gh api "repos/$SOURCE_REPOSITORY/commits/sdk-v$VERSION" --jq .sha)
           echo "commit=$commit" >> "$GITHUB_OUTPUT"
-          if ! git -C repo rev-parse -q --verify "refs/tags/$VERSION" > /dev/null; then
-            echo "published=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          tagged=$(git -C repo log -1 --format='%(trailers:key=Source,valueonly)' "refs/tags/$VERSION")
-          if [ "$tagged" != "$SOURCE_REPOSITORY@$commit" ]; then
-            echo "::error::$VERSION is already tagged from '$tagged', not $SOURCE_REPOSITORY@$commit"
-            exit 1
-          fi
-          echo "::notice::$VERSION is already published from $SOURCE_REPOSITORY@$commit"
-          echo "published=true" >> "$GITHUB_OUTPUT"
 
       - name: Download the package
-        if: steps.source.outputs.published == 'false'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ inputs.version }}
+          VERSION: ${{ steps.release.outputs.version }}
         run: |
           set -euo pipefail
           mkdir download
@@ -89,22 +80,20 @@ jobs:
           (cd download && sha256sum --check --strict --ignore-missing "qvac-sdk-swift-$VERSION-SHA256SUMS")
 
       - name: Verify the build provenance
-        if: steps.source.outputs.published == 'false'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           COMMIT: ${{ steps.source.outputs.commit }}
-          VERSION: ${{ inputs.version }}
+          VERSION: ${{ steps.release.outputs.version }}
         run: |
           gh attestation verify "download/qvac-sdk-swift-$VERSION.zip" \
             --repo "$SOURCE_REPOSITORY" --signer-workflow "$SIGNER_WORKFLOW" --source-digest "$COMMIT" \
             --deny-self-hosted-runners
 
       - name: Extract the package
-        if: steps.source.outputs.published == 'false'
         shell: bash
         env:
-          VERSION: ${{ inputs.version }}
+          VERSION: ${{ steps.release.outputs.version }}
         run: |
           set -euo pipefail
           zip="download/qvac-sdk-swift-$VERSION.zip"
@@ -128,51 +117,12 @@ jobs:
             exit 1
           fi
 
-      - name: Mint the release token
-        id: app-token
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
-        with:
-          app-id: ${{ secrets.QVAC_SDK_SWIFT_RELEASE_APP_CLIENT_ID }}
-          private-key: ${{ secrets.QVAC_SDK_SWIFT_RELEASE_APP_PRIVATE_KEY }}
-          owner: tetherto
-          repositories: qvac-sdk-swift
-
-      - name: Commit, tag and push the release
-        if: steps.source.outputs.published == 'false'
-        shell: bash
+      - name: Prepare the release PR or draft
+        working-directory: repo
         env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.release.outputs.version }}
           COMMIT: ${{ steps.source.outputs.commit }}
-          VERSION: ${{ inputs.version }}
-        run: |
-          set -euo pipefail
-          bot="$APP_SLUG[bot]"
-          bot_id=$(gh api "users/$bot" --jq .id)
-          cd repo
-          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf {} +
-          cp -R ../package/. .
-          git add --all
-          git -c user.name="$bot" -c user.email="$bot_id+$bot@users.noreply.github.com" \
-            commit --quiet --allow-empty -m "Release $VERSION" -m "Source: $SOURCE_REPOSITORY@$COMMIT"
-          git -c user.name="$bot" -c user.email="$bot_id+$bot@users.noreply.github.com" \
-            tag -a "$VERSION" -m "Release $VERSION"
-          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
-          echo "::add-mask::$auth"
-          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $auth" \
-            push --atomic origin HEAD:refs/heads/main "refs/tags/$VERSION"
-
-      - name: Create the GitHub release
-        shell: bash
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          COMMIT: ${{ steps.source.outputs.commit }}
-          VERSION: ${{ inputs.version }}
-        run: |
-          set -euo pipefail
-          if gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            echo "::notice::the $VERSION release already exists"
-            exit 0
-          fi
-          gh release create "$VERSION" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$VERSION" \
-            --notes "QVAC Swift SDK $VERSION, built from $SOURCE_REPOSITORY@$COMMIT. The worker profiles and the attested package are on https://github.com/$SOURCE_REPOSITORY/releases/tag/sdk-v$VERSION."
+          PR_NUMBER: ${{ steps.release.outputs.pr_number }}
+          MODE: ${{ steps.release.outputs.mode }}
+        run: python3 .github/scripts/release.py "$MODE"
