@@ -4,24 +4,23 @@ Swift consumers install Git tags. The workflow prepares a PR and then a draft;
 the release team reviews, merges and publishes. It never creates a tag, merges
 a PR or publishes a release automatically.
 
-## Required repository configuration
+## Repository requirements
 
-Apply the companion `github-ops` protections before using this workflow:
+Before preparing a release, confirm:
 
-- No bypass on `main`; release-team review for every PR and DevOps review for
-  `.github/**`.
-- Only `qvac-internal-release` can create tags. Tag updates and deletion are
-  blocked in a separate ruleset with no bypass.
-- Remove the release App installation and its environment-secret declarations.
-- Allow only `workflow_dispatch` events started by the release team. Both
-  release preparation runs are dispatched from `main`.
-- In this repository's Actions settings, enable **Allow GitHub Actions to create
-  and approve pull requests**. Organisation/enterprise policy must permit it.
-  Keep default token permissions read-only; this workflow explicitly grants
-  `contents: write` and `pull-requests: write` to its preparation job.
+- Changes to `main` require reviewed PRs, including additional review for
+  `.github/**`. The workflow has no bypass.
+- Only authorized release maintainers can create tags. Tag updates and deletion
+  are blocked by a separate ruleset with no bypass.
+- Workflow runs are restricted to manual dispatches by release maintainers.
+  Both preparation runs must use `main`.
+- **Allow GitHub Actions to create and approve pull requests** is enabled in
+  this repository's Actions settings and permitted by organisation policy.
+  Default token permissions remain read-only; the preparation job explicitly
+  requests `contents: write` and `pull-requests: write`.
 
-The `release` environment still requires release-team approval, prevents
-self-review, and permits only `main`. No long-lived release key is used.
+The `release` environment requires approval, prevents self-review, and permits
+only `main`. Preparation uses the repository-scoped `GITHUB_TOKEN`.
 
 ## Prepare and merge
 
@@ -41,15 +40,15 @@ self-review, and permits only `main`. No long-lived release key is used.
    commit, and creates a draft targeting the full merged SHA. Repeating this
    dispatch reuses a matching draft or recovers a failed preparation run.
 
-There is no PR-triggered run. GitHub evaluates environment branch rules for PR
-events against `refs/pull/<n>/merge`, which the main-only environment intentionally
-rejects. The second dispatch preserves that restriction and its approval gate.
+Both stages are manually dispatched from `main`. Merging the release PR does
+not start the second run; dispatch the same version again after the merge.
 
 ## Verify and publish
 
 Use the draft URL and numeric release ID in the successful workflow summary.
-Before publishing, compare the draft's version and full `target_commitish` with
-the merged PR's `merge_commit_sha` and the workflow's verified source commit.
+Before publishing, check the version and confirm the draft's full
+`target_commitish` equals the merged PR's `merge_commit_sha`. Separately confirm
+the workflow verified the source commit for the intended `sdk-v<version>` tag.
 Confirm there are no unexpected assets. Drafts remain editable until publication;
 the draft is a prepared proposal, not a locked approval record.
 
@@ -57,7 +56,7 @@ The version tag should not exist yet. If it does, stop unless its peeled commit
 is exactly the reviewed merge SHA: GitHub ignores `target_commitish` for an
 existing tag. Never move or delete a version tag to repair a release.
 
-A member of `qvac-internal-release` publishes the checked draft. GitHub creates
+An authorized release maintainer publishes the checked draft. GitHub creates
 the tag on publication; the workflow identity has no tag-creation bypass. Verify
 the resulting tag points to the reviewed SHA before announcing the version.
 
