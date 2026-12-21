@@ -1,8 +1,8 @@
 # Swift releases
 
 Swift consumers install Git tags. The workflow prepares a PR and then a draft.
-The merge team dispatches both preparation runs and reviews and merges the PR;
-the release team approves the `release` environment for each run and publishes
+The merge team dispatches both preparation runs, approves the `release`
+environment for each, and reviews and merges the PR. The release team publishes
 the draft, which creates the tag. The workflow never creates a tag, merges a PR
 or publishes a release automatically.
 
@@ -21,16 +21,15 @@ Before preparing a release, confirm:
   Default token permissions remain read-only; the preparation job explicitly
   requests `contents: write` and `pull-requests: write`.
 
-The `release` environment requires approval from the release team, prevents
-self-review, and permits only `main`. When the merge team dispatches, one
-release team member approves each run. Preparation uses the repository-scoped
+The `release` environment requires approval from the merge team, prevents
+self-review, and permits only `main`. Preparation uses the repository-scoped
 `GITHUB_TOKEN`.
 
 ## Prepare and merge
 
 1. Publish the source SDK release and attested Swift package in `tetherto/qvac`.
-2. The merge team dispatches **Release** from `main` with version `x.y.z`; the
-   release team approves its environment.
+2. The merge team dispatches **Release** from `main` with version `x.y.z` and
+   another member approves its environment.
    The workflow verifies checksums and provenance, pushes `release/x.y.z`, and
    opens a PR. Repeating the run reuses matching state without changing an
    existing release branch or PR; conflicting state stops the run.
@@ -40,7 +39,7 @@ release team member approves each run. Preparation uses the repository-scoped
    Merge, squash and rebase merges are supported when the merged package matches
    the verified archive. Do not edit package contents outside the source release.
 4. The merge team dispatches **Release** again from `main` with the **same
-   version**; the release team approves the `release` environment. The workflow
+   version**, and another member approves the `release` environment. The workflow
    finds the merged, same-repository release PR, re-verifies the package,
    compares both the reviewed head and merged commit, and creates a draft
    targeting the full merged SHA. Repeating this dispatch reuses a matching
