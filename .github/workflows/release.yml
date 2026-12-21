@@ -1,8 +1,9 @@
 name: Release
 
-# Dispatch from main to prepare a verified release PR. After the release team
+# Dispatch from main to prepare a verified release PR. After the merge team
 # merges it, dispatch the same version again to prepare a draft on the merged
-# SHA. The release team publishes it. All code executes from main.
+# SHA. The release team approves both runs and publishes the draft. All code
+# executes from main.
 on:
   workflow_dispatch:
     inputs:

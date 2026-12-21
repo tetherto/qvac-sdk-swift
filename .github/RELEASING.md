@@ -1,44 +1,51 @@
 # Swift releases
 
-Swift consumers install Git tags. The workflow prepares a PR and then a draft;
-the release team reviews, merges and publishes. It never creates a tag, merges
-a PR or publishes a release automatically.
+Swift consumers install Git tags. The workflow prepares a PR and then a draft.
+The merge team dispatches both preparation runs and reviews and merges the PR;
+the release team approves the `release` environment for each run and publishes
+the draft, which creates the tag. The workflow never creates a tag, merges a PR
+or publishes a release automatically.
 
 ## Repository requirements
 
 Before preparing a release, confirm:
 
-- Changes to `main` require reviewed PRs, including additional review for
-  `.github/**`. The workflow has no bypass.
+- Changes to `main` require a PR approved by the merge team, with additional
+  review for `.github/**`. The workflow has no bypass.
 - Only authorized release maintainers can create tags. Tag updates and deletion
   are blocked by a separate ruleset with no bypass.
-- Workflow runs are restricted to manual dispatches by release maintainers.
+- Workflow runs are manual dispatches. Anyone with write access can dispatch,
+  so the `release` environment approval is the gate that lets a run proceed.
   Both preparation runs must use `main`.
 - **Allow GitHub Actions to create and approve pull requests** is enabled in
   this repository's Actions settings and permitted by organisation policy.
   Default token permissions remain read-only; the preparation job explicitly
   requests `contents: write` and `pull-requests: write`.
 
-The `release` environment requires approval, prevents self-review, and permits
-only `main`. Preparation uses the repository-scoped `GITHUB_TOKEN`.
+The `release` environment requires approval from the release team, prevents
+self-review, and permits only `main`. When the merge team dispatches, one
+release team member approves each run. Preparation uses the repository-scoped
+`GITHUB_TOKEN`.
 
 ## Prepare and merge
 
 1. Publish the source SDK release and attested Swift package in `tetherto/qvac`.
-2. Dispatch **Release** from `main` with version `x.y.z` and approve its environment.
+2. The merge team dispatches **Release** from `main` with version `x.y.z`; the
+   release team approves its environment.
    The workflow verifies checksums and provenance, pushes `release/x.y.z`, and
    opens a PR. Repeating the run reuses matching state without changing an
    existing release branch or PR; conflicting state stops the run.
    An empty expected-ref lease makes the branch push create-only, including
    when another actor creates the branch during the run.
-3. Review the package and provenance; merge using the normal release-team process.
+3. The merge team reviews the package and provenance, then approves and merges the PR.
    Merge, squash and rebase merges are supported when the merged package matches
    the verified archive. Do not edit package contents outside the source release.
-4. Dispatch **Release** again from `main` with the **same version**, then approve
-   the `release` environment. The workflow finds the merged, same-repository
-   release PR, re-verifies the package, compares both the reviewed head and merged
-   commit, and creates a draft targeting the full merged SHA. Repeating this
-   dispatch reuses a matching draft or recovers a failed preparation run.
+4. The merge team dispatches **Release** again from `main` with the **same
+   version**; the release team approves the `release` environment. The workflow
+   finds the merged, same-repository release PR, re-verifies the package,
+   compares both the reviewed head and merged commit, and creates a draft
+   targeting the full merged SHA. Repeating this dispatch reuses a matching
+   draft or recovers a failed preparation run.
 
 Both stages are manually dispatched from `main`. Merging the release PR does
 not start the second run; dispatch the same version again after the merge.
