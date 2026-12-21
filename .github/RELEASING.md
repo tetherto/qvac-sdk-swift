@@ -14,8 +14,7 @@ Before preparing a release, confirm:
   review for `.github/**`. The workflow has no bypass.
 - Only authorized release maintainers can create tags. Tag updates and deletion
   are blocked by a separate ruleset with no bypass.
-- Workflow runs are manual dispatches. Anyone with write access can dispatch,
-  so the `release` environment approval is the gate that lets a run proceed.
+- Workflow runs are restricted to manual dispatches by the merge team.
   Both preparation runs must use `main`.
 - **Allow GitHub Actions to create and approve pull requests** is enabled in
   this repository's Actions settings and permitted by organisation policy.
