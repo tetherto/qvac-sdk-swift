@@ -56,25 +56,25 @@ package.targets += [
     name: "QvacWorkerAllProfile",
     dependencies: [
       "QvacWorkerAll",
-      .target(name: "qvac__asr-ggml-ios.0.17.0", condition: .when(platforms: [.iOS])),
-      .target(name: "qvac__audiogen-ggml-ios.0.15.0", condition: .when(platforms: [.iOS])),
-      "qvac__bci-whispercpp.0.20.0",
-      "qvac__classification-ggml.0.46.0",
-      "qvac__decision-ggml.0.2.0",
-      .target(name: "qvac__diffusion-cpp-ios.0.38.3", condition: .when(platforms: [.iOS])),
-      "qvac__embed-llamacpp.0.63.0",
-      .target(name: "qvac__fabric-ios.0.38.0", condition: .when(platforms: [.iOS])),
-      "qvac__llm-llamacpp.0.79.0",
-      "qvac__ocr-ggml.0.39.0",
-      "qvac__translation-nmtcpp.0.32.0",
-      .target(name: "qvac__tts-ggml-ios.0.20.0", condition: .when(platforms: [.iOS])),
-      "qvac__turbovec-ggml.0.12.0",
-      "qvac__vla-ggml.0.42.0",
+      .target(name: "qvac__asr-ggml-ios.0.19.0", condition: .when(platforms: [.iOS])),
+      .target(name: "qvac__audiogen-ggml-ios.0.17.0", condition: .when(platforms: [.iOS])),
+      "qvac__bci-whispercpp.0.22.0",
+      "qvac__classification-ggml.0.49.0",
+      "qvac__decision-ggml.0.4.1",
+      .target(name: "qvac__diffusion-cpp-ios.0.40.0", condition: .when(platforms: [.iOS])),
+      "qvac__embed-llamacpp.0.66.0",
+      .target(name: "qvac__fabric-ios.0.40.0", condition: .when(platforms: [.iOS])),
+      "qvac__llm-llamacpp.0.82.0",
+      "qvac__ocr-ggml.0.41.0",
+      "qvac__translation-nmtcpp.0.34.0",
+      .target(name: "qvac__tts-ggml-ios.0.22.0", condition: .when(platforms: [.iOS])),
+      "qvac__turbovec-ggml.0.14.0",
+      "qvac__vla-ggml.0.45.0",
       "bare-buffer.3.7.4",
       "bare-cpu-info.0.1.2",
       "bare-crypto.1.18.0",
       "bare-dns.2.3.5",
-      "bare-ffmpeg.1.7.6",
+      "bare-ffmpeg.1.7.8",
       "bare-fs.4.10.0",
       "bare-gpu-info.0.1.4",
       "bare-hrtime.2.1.2",
@@ -90,15 +90,15 @@ package.targets += [
       "fs-native-extensions.1.6.0",
       "quickbit-native.2.4.9",
       "rabin-native.2.0.1",
-      "rocksdb-native.3.21.1",
+      "rocksdb-native.3.21.2",
       "simdle-native.1.3.10",
-      "sodium-native.5.2.2",
+      "sodium-native.5.3.0",
       "udx-native.1.22.3",
-      .target(name: "qvac__asr-ggml-darwin-arm64.0.17.0", condition: .when(platforms: [.macOS])),
-      .target(name: "qvac__audiogen-ggml-darwin-arm64.0.15.0", condition: .when(platforms: [.macOS])),
-      .target(name: "qvac__diffusion-cpp-darwin-arm64.0.38.3", condition: .when(platforms: [.macOS])),
-      .target(name: "qvac__fabric-darwin-arm64.0.38.0", condition: .when(platforms: [.macOS])),
-      .target(name: "qvac__tts-ggml-darwin-arm64.0.20.0", condition: .when(platforms: [.macOS])),
+      .target(name: "qvac__asr-ggml-darwin-arm64.0.19.0", condition: .when(platforms: [.macOS])),
+      .target(name: "qvac__audiogen-ggml-darwin-arm64.0.17.0", condition: .when(platforms: [.macOS])),
+      .target(name: "qvac__diffusion-cpp-darwin-arm64.0.40.0", condition: .when(platforms: [.macOS])),
+      .target(name: "qvac__fabric-darwin-arm64.0.40.0", condition: .when(platforms: [.macOS])),
+      .target(name: "qvac__tts-ggml-darwin-arm64.0.22.0", condition: .when(platforms: [.macOS])),
     ],
     path: "Profiles/QvacWorkerAll"
   ),
@@ -106,14 +106,14 @@ package.targets += [
     name: "QvacWorkerAssistantProfile",
     dependencies: [
       "QvacWorkerAssistant",
-      .target(name: "qvac__asr-ggml-ios.0.17.0", condition: .when(platforms: [.iOS])),
-      .target(name: "qvac__fabric-ios.0.38.0", condition: .when(platforms: [.iOS])),
-      "qvac__llm-llamacpp.0.79.0",
+      .target(name: "qvac__asr-ggml-ios.0.19.0", condition: .when(platforms: [.iOS])),
+      .target(name: "qvac__fabric-ios.0.40.0", condition: .when(platforms: [.iOS])),
+      "qvac__llm-llamacpp.0.82.0",
       "bare-buffer.3.7.4",
       "bare-cpu-info.0.1.2",
       "bare-crypto.1.18.0",
       "bare-dns.2.3.5",
-      "bare-ffmpeg.1.7.6",
+      "bare-ffmpeg.1.7.8",
       "bare-fs.4.10.0",
       "bare-gpu-info.0.1.4",
       "bare-hrtime.2.1.2",
@@ -129,12 +129,12 @@ package.targets += [
       "fs-native-extensions.1.6.0",
       "quickbit-native.2.4.9",
       "rabin-native.2.0.1",
-      "rocksdb-native.3.21.1",
+      "rocksdb-native.3.21.2",
       "simdle-native.1.3.10",
-      "sodium-native.5.2.2",
+      "sodium-native.5.3.0",
       "udx-native.1.22.3",
-      .target(name: "qvac__asr-ggml-darwin-arm64.0.17.0", condition: .when(platforms: [.macOS])),
-      .target(name: "qvac__fabric-darwin-arm64.0.38.0", condition: .when(platforms: [.macOS])),
+      .target(name: "qvac__asr-ggml-darwin-arm64.0.19.0", condition: .when(platforms: [.macOS])),
+      .target(name: "qvac__fabric-darwin-arm64.0.40.0", condition: .when(platforms: [.macOS])),
     ],
     path: "Profiles/QvacWorkerAssistant"
   ),
@@ -142,10 +142,10 @@ package.targets += [
     name: "QvacWorkerLLMProfile",
     dependencies: [
       "QvacWorkerLLM",
-      "qvac__embed-llamacpp.0.63.0",
-      .target(name: "qvac__fabric-ios.0.38.0", condition: .when(platforms: [.iOS])),
-      "qvac__llm-llamacpp.0.79.0",
-      "qvac__turbovec-ggml.0.12.0",
+      "qvac__embed-llamacpp.0.66.0",
+      .target(name: "qvac__fabric-ios.0.40.0", condition: .when(platforms: [.iOS])),
+      "qvac__llm-llamacpp.0.82.0",
+      "qvac__turbovec-ggml.0.14.0",
       "bare-buffer.3.7.4",
       "bare-cpu-info.0.1.2",
       "bare-crypto.1.18.0",
@@ -165,11 +165,11 @@ package.targets += [
       "fs-native-extensions.1.6.0",
       "quickbit-native.2.4.9",
       "rabin-native.2.0.1",
-      "rocksdb-native.3.21.1",
+      "rocksdb-native.3.21.2",
       "simdle-native.1.3.10",
-      "sodium-native.5.2.2",
+      "sodium-native.5.3.0",
       "udx-native.1.22.3",
-      .target(name: "qvac__fabric-darwin-arm64.0.38.0", condition: .when(platforms: [.macOS])),
+      .target(name: "qvac__fabric-darwin-arm64.0.40.0", condition: .when(platforms: [.macOS])),
     ],
     path: "Profiles/QvacWorkerLLM"
   ),
@@ -177,16 +177,16 @@ package.targets += [
     name: "QvacWorkerSpeechProfile",
     dependencies: [
       "QvacWorkerSpeech",
-      .target(name: "qvac__asr-ggml-ios.0.17.0", condition: .when(platforms: [.iOS])),
-      "qvac__bci-whispercpp.0.20.0",
-      .target(name: "qvac__fabric-ios.0.38.0", condition: .when(platforms: [.iOS])),
-      "qvac__translation-nmtcpp.0.32.0",
-      .target(name: "qvac__tts-ggml-ios.0.20.0", condition: .when(platforms: [.iOS])),
+      .target(name: "qvac__asr-ggml-ios.0.19.0", condition: .when(platforms: [.iOS])),
+      "qvac__bci-whispercpp.0.22.0",
+      .target(name: "qvac__fabric-ios.0.40.0", condition: .when(platforms: [.iOS])),
+      "qvac__translation-nmtcpp.0.34.0",
+      .target(name: "qvac__tts-ggml-ios.0.22.0", condition: .when(platforms: [.iOS])),
       "bare-buffer.3.7.4",
       "bare-cpu-info.0.1.2",
       "bare-crypto.1.18.0",
       "bare-dns.2.3.5",
-      "bare-ffmpeg.1.7.6",
+      "bare-ffmpeg.1.7.8",
       "bare-fs.4.10.0",
       "bare-gpu-info.0.1.4",
       "bare-hrtime.2.1.2",
@@ -202,13 +202,13 @@ package.targets += [
       "fs-native-extensions.1.6.0",
       "quickbit-native.2.4.9",
       "rabin-native.2.0.1",
-      "rocksdb-native.3.21.1",
+      "rocksdb-native.3.21.2",
       "simdle-native.1.3.10",
-      "sodium-native.5.2.2",
+      "sodium-native.5.3.0",
       "udx-native.1.22.3",
-      .target(name: "qvac__asr-ggml-darwin-arm64.0.17.0", condition: .when(platforms: [.macOS])),
-      .target(name: "qvac__fabric-darwin-arm64.0.38.0", condition: .when(platforms: [.macOS])),
-      .target(name: "qvac__tts-ggml-darwin-arm64.0.20.0", condition: .when(platforms: [.macOS])),
+      .target(name: "qvac__asr-ggml-darwin-arm64.0.19.0", condition: .when(platforms: [.macOS])),
+      .target(name: "qvac__fabric-darwin-arm64.0.40.0", condition: .when(platforms: [.macOS])),
+      .target(name: "qvac__tts-ggml-darwin-arm64.0.22.0", condition: .when(platforms: [.macOS])),
     ],
     path: "Profiles/QvacWorkerSpeech"
   ),
@@ -216,10 +216,10 @@ package.targets += [
     name: "QvacWorkerVisionProfile",
     dependencies: [
       "QvacWorkerVision",
-      "qvac__classification-ggml.0.46.0",
-      .target(name: "qvac__fabric-ios.0.38.0", condition: .when(platforms: [.iOS])),
-      "qvac__llm-llamacpp.0.79.0",
-      "qvac__ocr-ggml.0.39.0",
+      "qvac__classification-ggml.0.49.0",
+      .target(name: "qvac__fabric-ios.0.40.0", condition: .when(platforms: [.iOS])),
+      "qvac__llm-llamacpp.0.82.0",
+      "qvac__ocr-ggml.0.41.0",
       "bare-buffer.3.7.4",
       "bare-cpu-info.0.1.2",
       "bare-crypto.1.18.0",
@@ -239,11 +239,11 @@ package.targets += [
       "fs-native-extensions.1.6.0",
       "quickbit-native.2.4.9",
       "rabin-native.2.0.1",
-      "rocksdb-native.3.21.1",
+      "rocksdb-native.3.21.2",
       "simdle-native.1.3.10",
-      "sodium-native.5.2.2",
+      "sodium-native.5.3.0",
       "udx-native.1.22.3",
-      .target(name: "qvac__fabric-darwin-arm64.0.38.0", condition: .when(platforms: [.macOS])),
+      .target(name: "qvac__fabric-darwin-arm64.0.40.0", condition: .when(platforms: [.macOS])),
     ],
     path: "Profiles/QvacWorkerVision"
   ),
@@ -251,14 +251,14 @@ package.targets += [
     name: "QvacWorkerMediaProfile",
     dependencies: [
       "QvacWorkerMedia",
-      .target(name: "qvac__audiogen-ggml-ios.0.15.0", condition: .when(platforms: [.iOS])),
-      .target(name: "qvac__diffusion-cpp-ios.0.38.3", condition: .when(platforms: [.iOS])),
-      .target(name: "qvac__fabric-ios.0.38.0", condition: .when(platforms: [.iOS])),
+      .target(name: "qvac__audiogen-ggml-ios.0.17.0", condition: .when(platforms: [.iOS])),
+      .target(name: "qvac__diffusion-cpp-ios.0.40.0", condition: .when(platforms: [.iOS])),
+      .target(name: "qvac__fabric-ios.0.40.0", condition: .when(platforms: [.iOS])),
       "bare-buffer.3.7.4",
       "bare-cpu-info.0.1.2",
       "bare-crypto.1.18.0",
       "bare-dns.2.3.5",
-      "bare-ffmpeg.1.7.6",
+      "bare-ffmpeg.1.7.8",
       "bare-fs.4.10.0",
       "bare-gpu-info.0.1.4",
       "bare-hrtime.2.1.2",
@@ -274,13 +274,13 @@ package.targets += [
       "fs-native-extensions.1.6.0",
       "quickbit-native.2.4.9",
       "rabin-native.2.0.1",
-      "rocksdb-native.3.21.1",
+      "rocksdb-native.3.21.2",
       "simdle-native.1.3.10",
-      "sodium-native.5.2.2",
+      "sodium-native.5.3.0",
       "udx-native.1.22.3",
-      .target(name: "qvac__audiogen-ggml-darwin-arm64.0.15.0", condition: .when(platforms: [.macOS])),
-      .target(name: "qvac__diffusion-cpp-darwin-arm64.0.38.3", condition: .when(platforms: [.macOS])),
-      .target(name: "qvac__fabric-darwin-arm64.0.38.0", condition: .when(platforms: [.macOS])),
+      .target(name: "qvac__audiogen-ggml-darwin-arm64.0.17.0", condition: .when(platforms: [.macOS])),
+      .target(name: "qvac__diffusion-cpp-darwin-arm64.0.40.0", condition: .when(platforms: [.macOS])),
+      .target(name: "qvac__fabric-darwin-arm64.0.40.0", condition: .when(platforms: [.macOS])),
     ],
     path: "Profiles/QvacWorkerMedia"
   ),
@@ -288,8 +288,8 @@ package.targets += [
     name: "QvacWorkerRoboticsProfile",
     dependencies: [
       "QvacWorkerRobotics",
-      .target(name: "qvac__fabric-ios.0.38.0", condition: .when(platforms: [.iOS])),
-      "qvac__vla-ggml.0.42.0",
+      .target(name: "qvac__fabric-ios.0.40.0", condition: .when(platforms: [.iOS])),
+      "qvac__vla-ggml.0.45.0",
       "bare-buffer.3.7.4",
       "bare-cpu-info.0.1.2",
       "bare-crypto.1.18.0",
@@ -309,262 +309,262 @@ package.targets += [
       "fs-native-extensions.1.6.0",
       "quickbit-native.2.4.9",
       "rabin-native.2.0.1",
-      "rocksdb-native.3.21.1",
+      "rocksdb-native.3.21.2",
       "simdle-native.1.3.10",
-      "sodium-native.5.2.2",
+      "sodium-native.5.3.0",
       "udx-native.1.22.3",
-      .target(name: "qvac__fabric-darwin-arm64.0.38.0", condition: .when(platforms: [.macOS])),
+      .target(name: "qvac__fabric-darwin-arm64.0.40.0", condition: .when(platforms: [.macOS])),
     ],
     path: "Profiles/QvacWorkerRobotics"
   ),
   .binaryTarget(
-    name: "qvac__asr-ggml-ios.0.17.0",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/qvac__asr-ggml-ios.0.17.0.xcframework.zip",
-    checksum: "99136dac78422777f004f40eb60418b0466932e9d5dbd148e39391c0bcf16b1c"
+    name: "qvac__asr-ggml-ios.0.19.0",
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/qvac__asr-ggml-ios.0.19.0.xcframework.zip",
+    checksum: "a8d27206876a1d58ce90d46234673834bece81c44104fe10f7e416e5e831c09b"
   ),
   .binaryTarget(
-    name: "qvac__audiogen-ggml-ios.0.15.0",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/qvac__audiogen-ggml-ios.0.15.0.xcframework.zip",
-    checksum: "89654c663e8ae1903d162b5c11dff385925cbede305269e295544fa2462e9c09"
+    name: "qvac__audiogen-ggml-ios.0.17.0",
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/qvac__audiogen-ggml-ios.0.17.0.xcframework.zip",
+    checksum: "88baee85743732f09c3c8dc36b1e9540ebc57a1119e2e886e0fd29cf03b1fb1e"
   ),
   .binaryTarget(
-    name: "qvac__bci-whispercpp.0.20.0",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/qvac__bci-whispercpp.0.20.0.xcframework.zip",
-    checksum: "47015be1c055023b95157f6b18a1ebdb30e3375f953969c012b8e28a293a9e07"
+    name: "qvac__bci-whispercpp.0.22.0",
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/qvac__bci-whispercpp.0.22.0.xcframework.zip",
+    checksum: "84432f4dff71ba4a3078dab2305dd120633e2e2ff6506478878a15489543b82e"
   ),
   .binaryTarget(
-    name: "qvac__classification-ggml.0.46.0",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/qvac__classification-ggml.0.46.0.xcframework.zip",
-    checksum: "64fe38b48bec6c6b943a2d490d2c9ff653d0669782ac3627c7ab476f6317c454"
+    name: "qvac__classification-ggml.0.49.0",
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/qvac__classification-ggml.0.49.0.xcframework.zip",
+    checksum: "c36bc6e246f19466853ef5b892541ef7c14a754786c9e4a08101770042a7dcc8"
   ),
   .binaryTarget(
-    name: "qvac__decision-ggml.0.2.0",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/qvac__decision-ggml.0.2.0.xcframework.zip",
-    checksum: "924c6a58cc0bf1e9622aa0a5e37cedc6ecd7de0dfccb11e5849645b7b0579dd9"
+    name: "qvac__decision-ggml.0.4.1",
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/qvac__decision-ggml.0.4.1.xcframework.zip",
+    checksum: "6dd10800415470a8ad1bec74209ff19a318c824aff34b4b798c18e3f350ae108"
   ),
   .binaryTarget(
-    name: "qvac__diffusion-cpp-ios.0.38.3",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/qvac__diffusion-cpp-ios.0.38.3.xcframework.zip",
-    checksum: "b27266ed36a46e811405b6bab0982965103d61308c78f8884813ffeb48dd296b"
+    name: "qvac__diffusion-cpp-ios.0.40.0",
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/qvac__diffusion-cpp-ios.0.40.0.xcframework.zip",
+    checksum: "ff519b466e1b1c636773f754486c6f863c779f7dce048dc288af239ca3402c9b"
   ),
   .binaryTarget(
-    name: "qvac__embed-llamacpp.0.63.0",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/qvac__embed-llamacpp.0.63.0.xcframework.zip",
-    checksum: "111fc348a0e695429ecbf1eac52ebf1379801ba3895be81e88e335110e56d0d7"
+    name: "qvac__embed-llamacpp.0.66.0",
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/qvac__embed-llamacpp.0.66.0.xcframework.zip",
+    checksum: "b4352f93c7ce413445e55cd73cbf576dbdfa22685cfa07f527db6f16d94d4445"
   ),
   .binaryTarget(
-    name: "qvac__fabric-ios.0.38.0",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/qvac__fabric-ios.0.38.0.xcframework.zip",
-    checksum: "fe1733888ea50f59f7ca79d661d556d87621131a9d3f5254741d0c59b5ee1384"
+    name: "qvac__fabric-ios.0.40.0",
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/qvac__fabric-ios.0.40.0.xcframework.zip",
+    checksum: "6a9afa0173b498db0b1601a43f4f31d69abe817e84f3a3240e5fc02cd4b51fad"
   ),
   .binaryTarget(
-    name: "qvac__llm-llamacpp.0.79.0",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/qvac__llm-llamacpp.0.79.0.xcframework.zip",
-    checksum: "2326e8d8639daa3bd60dc0d1de2608077e3540bf4568c469f6f305dea792736c"
+    name: "qvac__llm-llamacpp.0.82.0",
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/qvac__llm-llamacpp.0.82.0.xcframework.zip",
+    checksum: "c7d18fe9b77e3164f4bc52bfd62c548593847d76309cf92e832122a7efc9899f"
   ),
   .binaryTarget(
-    name: "qvac__ocr-ggml.0.39.0",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/qvac__ocr-ggml.0.39.0.xcframework.zip",
-    checksum: "6fe63e6e7503957784a78a2e8eea39fd00edd20975aba73eea68419f6d72dce3"
+    name: "qvac__ocr-ggml.0.41.0",
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/qvac__ocr-ggml.0.41.0.xcframework.zip",
+    checksum: "902cd1f72550e729eddb82ee25265efec9b3a019188e0afb5590381af2e0b092"
   ),
   .binaryTarget(
-    name: "qvac__translation-nmtcpp.0.32.0",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/qvac__translation-nmtcpp.0.32.0.xcframework.zip",
-    checksum: "75f6c6342206432508aa99844617eb4786723476549a81e8aa300d59e74766d3"
+    name: "qvac__translation-nmtcpp.0.34.0",
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/qvac__translation-nmtcpp.0.34.0.xcframework.zip",
+    checksum: "d680cbf95ac8c06f03d22ec6356775f6fa46601dcb355679491a147cc3660962"
   ),
   .binaryTarget(
-    name: "qvac__tts-ggml-ios.0.20.0",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/qvac__tts-ggml-ios.0.20.0.xcframework.zip",
-    checksum: "7cff51fde8ca9c0d1de2fcb3f9bf27435f394f7a73ed8c3b9584a5a255ef3ef1"
+    name: "qvac__tts-ggml-ios.0.22.0",
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/qvac__tts-ggml-ios.0.22.0.xcframework.zip",
+    checksum: "254e8e4f973da831327f924be2d50e665987bafd8c09d65037700a807b95a10c"
   ),
   .binaryTarget(
-    name: "qvac__turbovec-ggml.0.12.0",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/qvac__turbovec-ggml.0.12.0.xcframework.zip",
-    checksum: "fef44cd90c96cd52ce92a8755e8bf4e67fe6d97c02f6327c2d57938dfa4c6d52"
+    name: "qvac__turbovec-ggml.0.14.0",
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/qvac__turbovec-ggml.0.14.0.xcframework.zip",
+    checksum: "6a197237f7132145160c9e9d0f801dcddcb0abdbe00283b3da7b693b7cd67957"
   ),
   .binaryTarget(
-    name: "qvac__vla-ggml.0.42.0",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/qvac__vla-ggml.0.42.0.xcframework.zip",
-    checksum: "2ef298b25d11092e0cae87e5936861c81ff0a3c49b792410d60a255bf4a07144"
+    name: "qvac__vla-ggml.0.45.0",
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/qvac__vla-ggml.0.45.0.xcframework.zip",
+    checksum: "74572f764eb6c8173070a0070a139110c043359bf97de8b739bb724a8403d523"
   ),
   .binaryTarget(
     name: "bare-buffer.3.7.4",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/bare-buffer.3.7.4.xcframework.zip",
-    checksum: "18397ecc8702a129453c2787ed99d52be21518cd48d0ecd2b669ff0797166096"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/bare-buffer.3.7.4.xcframework.zip",
+    checksum: "496b11649121fa299149296384e282e60bd85e58fcffdf9ff4427530e429c3de"
   ),
   .binaryTarget(
     name: "bare-cpu-info.0.1.2",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/bare-cpu-info.0.1.2.xcframework.zip",
-    checksum: "abdd8bab744ca237a7ef43d27eec3e9177496517d22d9f43dfabc3dccaa88f0f"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/bare-cpu-info.0.1.2.xcframework.zip",
+    checksum: "80023a2bd0886d6ce43d5d90cbccf12801d1f32840c7b8317595320a6e357b0f"
   ),
   .binaryTarget(
     name: "bare-crypto.1.18.0",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/bare-crypto.1.18.0.xcframework.zip",
-    checksum: "957cd0478cef41f323817e593c7f634e86f7ddc2229feb84fbb90ed34ba66e7f"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/bare-crypto.1.18.0.xcframework.zip",
+    checksum: "3104447fba4a0ed77fc4dff3831b051803693f0124202e54e2815c744cef39d0"
   ),
   .binaryTarget(
     name: "bare-dns.2.3.5",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/bare-dns.2.3.5.xcframework.zip",
-    checksum: "d9dcc28f19061a1f274ee809c9dfa36ff1198d62b7a61e03a7fa74cba35079c8"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/bare-dns.2.3.5.xcframework.zip",
+    checksum: "022c3848ace470f65b22aaf35a33f8c7d3a3be7b9c26aa2ac0c83f01fc1cf1c2"
   ),
   .binaryTarget(
-    name: "bare-ffmpeg.1.7.6",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/bare-ffmpeg.1.7.6.xcframework.zip",
-    checksum: "79ea00d84826b997ae2bd224517042f609f29f7b72ec14947f606ba4473e6f34"
+    name: "bare-ffmpeg.1.7.8",
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/bare-ffmpeg.1.7.8.xcframework.zip",
+    checksum: "3b0eb98e10cc773da46671ec3513b7853e750a7b22755dbf93e47dd29a694da6"
   ),
   .binaryTarget(
     name: "bare-fs.4.10.0",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/bare-fs.4.10.0.xcframework.zip",
-    checksum: "2c8cfa869ca01fec3b58fa426f31e0e1296efdae2d91f280def8003ee9ffecab"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/bare-fs.4.10.0.xcframework.zip",
+    checksum: "cc39329e35a670c2d484a8911e40798d479f004af579e1911eaa09be10ce6fdd"
   ),
   .binaryTarget(
     name: "bare-gpu-info.0.1.4",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/bare-gpu-info.0.1.4.xcframework.zip",
-    checksum: "4ed18efcfba311584d36be87051532da66525a4a836c694e283aa3f573581511"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/bare-gpu-info.0.1.4.xcframework.zip",
+    checksum: "0810eac37700dc5357cd5ccade018febcb62c7001ae986c2c16cc109fc4cb072"
   ),
   .binaryTarget(
     name: "bare-hrtime.2.1.2",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/bare-hrtime.2.1.2.xcframework.zip",
-    checksum: "80015c7d90d56552263b232e0023e2c962275567db1a41d377d6221ecb77aec7"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/bare-hrtime.2.1.2.xcframework.zip",
+    checksum: "7baa3bb6d8b9fd95e5e31f9b4c359ffa6a5fb5fd07e512a5642476e1ebc83f2f"
   ),
   .binaryTarget(
     name: "bare-inspect.3.1.11",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/bare-inspect.3.1.11.xcframework.zip",
-    checksum: "5aa214c5ca0613f1db959776356a976cc69176e1e8a61accf1068c6a00caf3c6"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/bare-inspect.3.1.11.xcframework.zip",
+    checksum: "1561c3f66e51e50051083fb393a933e54ab81a5c59dcfdeb044bc98d8913a0a6"
   ),
   .binaryTarget(
     name: "bare-os.3.9.4",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/bare-os.3.9.4.xcframework.zip",
-    checksum: "3e49e815da503b91554a5a82db58e12e756bd3aee46b2d4f9ac54f09d822d0f3"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/bare-os.3.9.4.xcframework.zip",
+    checksum: "040029be8b38b4729b9130ea99626e5987312e5cfe0968424b81586839551883"
   ),
   .binaryTarget(
     name: "bare-path.3.1.3",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/bare-path.3.1.3.xcframework.zip",
-    checksum: "0c1cd53ab05e942cced3b95820299aa89586b88f3929802c88402bd0bb05efb7"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/bare-path.3.1.3.xcframework.zip",
+    checksum: "27ada388893ea851aacf6849bc1f8db024f49ff247d37ff453cf0037c7d30bc0"
   ),
   .binaryTarget(
     name: "bare-pipe.4.4.2",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/bare-pipe.4.4.2.xcframework.zip",
-    checksum: "ffd53421ca5d44a1f1072ba1426e2483d293407cdfba15baf56753fca40623d3"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/bare-pipe.4.4.2.xcframework.zip",
+    checksum: "68c65b1a7bed150b1b48871990ab0b565b2b271e39a6f3bd95f5623cb673eff8"
   ),
   .binaryTarget(
     name: "bare-tcp.2.6.1",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/bare-tcp.2.6.1.xcframework.zip",
-    checksum: "0f31c89f68804fcfb153ed165e475d9d90359a9ea9d701b87397d002fcd0a958"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/bare-tcp.2.6.1.xcframework.zip",
+    checksum: "8e02a2a5e33861c4c6f4ffe2942efcdb43359fd4e90f93cfe32a072853ca3203"
   ),
   .binaryTarget(
     name: "bare-tls.4.2.2",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/bare-tls.4.2.2.xcframework.zip",
-    checksum: "1f7b66c39e22efd356439e24092b4170bfe9f23108839139aaf694a05018163a"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/bare-tls.4.2.2.xcframework.zip",
+    checksum: "700e8112b5543046641ebac1372ce521fe728c97a738bff06fd43f9ebaea15d9"
   ),
   .binaryTarget(
     name: "bare-type.1.4.0",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/bare-type.1.4.0.xcframework.zip",
-    checksum: "ea72a358cbdf5614d83d87ad76d86b9e81bb6cb69eb308657f9a9d55a843addb"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/bare-type.1.4.0.xcframework.zip",
+    checksum: "cfacb18190d49006ef103729519ec2a42f3953317350ad2607935d8088a226de"
   ),
   .binaryTarget(
     name: "bare-url.2.7.0",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/bare-url.2.7.0.xcframework.zip",
-    checksum: "1d3acd88c59568ea5493c8d30b76cf30133489374b82219810d2cb21a54de4a4"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/bare-url.2.7.0.xcframework.zip",
+    checksum: "17c054bc0e1bfcf48ee514574c05971e27bcdd18ab0a4ca1519e55ca7d2b8c0f"
   ),
   .binaryTarget(
     name: "bare-zlib.1.4.2",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/bare-zlib.1.4.2.xcframework.zip",
-    checksum: "5aabfaf39b23943b13f3bf850ca476db3da8eaac3a5c07e025b228824dbeba91"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/bare-zlib.1.4.2.xcframework.zip",
+    checksum: "171f2995a6d7ccd500eafae57970f2e0a9a54c1b2e3161b2ea2006e2be75e51f"
   ),
   .binaryTarget(
     name: "fs-native-extensions.1.6.0",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/fs-native-extensions.1.6.0.xcframework.zip",
-    checksum: "b27bceab78213924de80b04efea1aa4d5f44c07ab103d16367e8b55c118899c9"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/fs-native-extensions.1.6.0.xcframework.zip",
+    checksum: "72aefab4124760ec09f17ddefe5e2cb7c4ea0e107ab406a67314f643c770d051"
   ),
   .binaryTarget(
     name: "quickbit-native.2.4.9",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/quickbit-native.2.4.9.xcframework.zip",
-    checksum: "34e52137df8eb372a3ff33cbbcda6bdf3ec64fd9fa01713d7e98ed6718414650"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/quickbit-native.2.4.9.xcframework.zip",
+    checksum: "438770d20822dc62db71bdf7d7261a03e61d21910964fc2ed9472e2c081cc62b"
   ),
   .binaryTarget(
     name: "rabin-native.2.0.1",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/rabin-native.2.0.1.xcframework.zip",
-    checksum: "7e02d98a84f9e840ff26432e8d86b5e55ca2bc5b0081d01cf6269a1fd83924eb"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/rabin-native.2.0.1.xcframework.zip",
+    checksum: "89a176d466a5a57e71bb351ae8988ee712d73e8cc61fdc361a66f22f5cf5a17c"
   ),
   .binaryTarget(
-    name: "rocksdb-native.3.21.1",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/rocksdb-native.3.21.1.xcframework.zip",
-    checksum: "2f98437f9d7a246526eedb3152f4aa752ecb183c005721ffe0bcf8dec6e06236"
+    name: "rocksdb-native.3.21.2",
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/rocksdb-native.3.21.2.xcframework.zip",
+    checksum: "c7b9159f124ca99867c01f8ac9fede619cfbe86364cb615e53b77a57871eee46"
   ),
   .binaryTarget(
     name: "simdle-native.1.3.10",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/simdle-native.1.3.10.xcframework.zip",
-    checksum: "76ed7f6cd99f96598a8a4b756c7442525e942817922a93c3a393041f66b30bb9"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/simdle-native.1.3.10.xcframework.zip",
+    checksum: "2939896325e558210b65ee24930f5a2844e4693c0501734da40ddf1114821fce"
   ),
   .binaryTarget(
-    name: "sodium-native.5.2.2",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/sodium-native.5.2.2.xcframework.zip",
-    checksum: "31e8c39d1112516f95ace5d1b0f0d0e1e469566039132df0624af92e17f20f14"
+    name: "sodium-native.5.3.0",
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/sodium-native.5.3.0.xcframework.zip",
+    checksum: "979e802e37794c5bd6bdb6654e3dc072434362d8f8d2c2afb03f34732b6b9e1c"
   ),
   .binaryTarget(
     name: "udx-native.1.22.3",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/udx-native.1.22.3.xcframework.zip",
-    checksum: "c91e6f7df1d3ee42fa4e1bb3b6ffc3772fb9d8b69edef0b4364bfe4b40473a15"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/udx-native.1.22.3.xcframework.zip",
+    checksum: "036da9d5c7144cc1b04b9ede44869197b7cd65ee536b286aff7796c2573e712b"
   ),
   .binaryTarget(
-    name: "qvac__asr-ggml-darwin-arm64.0.17.0",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/qvac__asr-ggml-darwin-arm64.0.17.0.xcframework.zip",
-    checksum: "7213fffcf8b4f3032c9489cd67b5d32b95079bca9a9ac5e77d914066b59a1185"
+    name: "qvac__asr-ggml-darwin-arm64.0.19.0",
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/qvac__asr-ggml-darwin-arm64.0.19.0.xcframework.zip",
+    checksum: "28fcd74cb687dd93a65a4c56958b689ab270ab300f9c9fc54202f186592379f4"
   ),
   .binaryTarget(
-    name: "qvac__audiogen-ggml-darwin-arm64.0.15.0",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/qvac__audiogen-ggml-darwin-arm64.0.15.0.xcframework.zip",
-    checksum: "ad4b2db10fa9c38525824bcfe014684ec85789ac57e031496fa6873eef46460e"
+    name: "qvac__audiogen-ggml-darwin-arm64.0.17.0",
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/qvac__audiogen-ggml-darwin-arm64.0.17.0.xcframework.zip",
+    checksum: "334bb1e7619d07108e66b86e331f9055b4338361b695721d667615b9de8a9802"
   ),
   .binaryTarget(
-    name: "qvac__diffusion-cpp-darwin-arm64.0.38.3",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/qvac__diffusion-cpp-darwin-arm64.0.38.3.xcframework.zip",
-    checksum: "b725331b65dfe97744b815c5db3436c6fefbc0157942687be61c1ae5d235e7df"
+    name: "qvac__diffusion-cpp-darwin-arm64.0.40.0",
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/qvac__diffusion-cpp-darwin-arm64.0.40.0.xcframework.zip",
+    checksum: "c699c1d7c0cb575ccab73b4b0cf12702522a5f27295c78cd223935b5326edae9"
   ),
   .binaryTarget(
-    name: "qvac__fabric-darwin-arm64.0.38.0",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/qvac__fabric-darwin-arm64.0.38.0.xcframework.zip",
-    checksum: "0feb98067c2c3f7523d3198818ab022b9fbd7c05446a79285edfc4fe77b53b05"
+    name: "qvac__fabric-darwin-arm64.0.40.0",
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/qvac__fabric-darwin-arm64.0.40.0.xcframework.zip",
+    checksum: "6732340f12f32b1e6e090bfda933598a5f8aff2352158f6838d64bfb4eff844e"
   ),
   .binaryTarget(
-    name: "qvac__tts-ggml-darwin-arm64.0.20.0",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/qvac__tts-ggml-darwin-arm64.0.20.0.xcframework.zip",
-    checksum: "b75a41cb558bd78e65bd3fed6278556b2c9dd6fb9da6acd10ab22d4c2794479e"
+    name: "qvac__tts-ggml-darwin-arm64.0.22.0",
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/qvac__tts-ggml-darwin-arm64.0.22.0.xcframework.zip",
+    checksum: "9f4b6c0f225731672cf5ab032d178e4339ff75cff1ee431c8e36e7fbf11abd8e"
   ),
   .binaryTarget(
     name: "QvacWorkerAll",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/QvacWorkerAll.xcframework.zip",
-    checksum: "7b45c12f9113df780cfa21f39701e07b695cfd8510fb52c0373ef32774a2f73e"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/QvacWorkerAll.xcframework.zip",
+    checksum: "6f3f39d305f1917dba5420137376d4947ffb42be4212439cd8bcbe9233fbdfc0"
   ),
   .binaryTarget(
     name: "QvacWorkerAssistant",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/QvacWorkerAssistant.xcframework.zip",
-    checksum: "2122c0c2fa557dad05428c83d2c7fdfd38ab14660dced70c717528b17ff29aa7"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/QvacWorkerAssistant.xcframework.zip",
+    checksum: "2b0945844667ab3ee7ea52386261c40f2a1b32c23e5c7f176292f9fddf37d9a8"
   ),
   .binaryTarget(
     name: "QvacWorkerLLM",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/QvacWorkerLLM.xcframework.zip",
-    checksum: "247d54db8e0b522e2e379f1ea0138cd5ffa734b660788e1299ebdccef7e2ada9"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/QvacWorkerLLM.xcframework.zip",
+    checksum: "374ce93ada46828a4979fc70c7666f586f6499f8fec510d766e27aefc1fad3b6"
   ),
   .binaryTarget(
     name: "QvacWorkerSpeech",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/QvacWorkerSpeech.xcframework.zip",
-    checksum: "4e91207524c509de1c996df53776f31a768b721be05017f6570eecdaa0a89834"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/QvacWorkerSpeech.xcframework.zip",
+    checksum: "8ae11e9be6a80119875b287011bef1cd6daad836805056f8ddabcff67f44618e"
   ),
   .binaryTarget(
     name: "QvacWorkerVision",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/QvacWorkerVision.xcframework.zip",
-    checksum: "125cf8603021bfed56196487876b794cbeceec4d16a59b272c1c1ed73776c36c"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/QvacWorkerVision.xcframework.zip",
+    checksum: "edb16adc35666ea769fae8c675a3f7dd3c4825cfad41cde1edb675d44c898f14"
   ),
   .binaryTarget(
     name: "QvacWorkerMedia",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/QvacWorkerMedia.xcframework.zip",
-    checksum: "50af15b7484374892947b83cdb0a2aadb6a6a7b3ddd284dcb612f550596fb04f"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/QvacWorkerMedia.xcframework.zip",
+    checksum: "c51b6beb23fd3632e76b70b3d302851bfc8f8dc5045a522f4f1f479a633a026c"
   ),
   .binaryTarget(
     name: "QvacWorkerRobotics",
-    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.27.0/QvacWorkerRobotics.xcframework.zip",
-    checksum: "49ee0dbf4341ee4e8fa419ac1dad10d9546994fe39f553276eb02a014b1be3c3"
+    url: "https://github.com/tetherto/qvac/releases/download/sdk-v0.28.0/QvacWorkerRobotics.xcframework.zip",
+    checksum: "5f125daeced137fa15e7fa0794409421a8d75d4e4ec1a9703c25fe4ae1ce6385"
   ),
 ]

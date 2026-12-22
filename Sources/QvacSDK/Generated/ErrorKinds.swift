@@ -13,7 +13,10 @@ public enum QvacErrorKind: Sendable, Hashable, CaseIterable {
     case `serverCacheDirNotWritable`
     case `serverCancelFailed`
     case `serverCapabilityNotGranted`
+    case `serverChecksumConflict`
+    case `serverChecksumInvalid`
     case `serverChecksumUnavailable`
+    case `serverChecksumUnsupportedSource`
     case `serverChecksumValidationFailed`
     case `serverCleanupStorageFailed`
     case `serverCompletionFailed`
@@ -31,6 +34,8 @@ public enum QvacErrorKind: Sendable, Hashable, CaseIterable {
     case `serverEndpointProtocolIncompatible`
     case `serverFfmpegNotAvailable`
     case `serverFileNotFound`
+    case `serverHfTokenRejected`
+    case `serverHfTokenRequired`
     case `serverHttpError`
     case `serverHyperdriveDownloadFailed`
     case `serverImageFileNotFound`
@@ -135,6 +140,7 @@ public enum QvacErrorKind: Sendable, Hashable, CaseIterable {
     case `clientModelSrcTypeMismatch`
     case `clientModelTypeRequired`
     case `clientMultipleSdkInstallations`
+    case `clientNativeDependencyConflict`
     case `clientOcrFailed`
     case `clientProfilerInvalidCapacity`
     case `clientReactNativeBareKitUnsupported`
@@ -147,6 +153,7 @@ public enum QvacErrorKind: Sendable, Hashable, CaseIterable {
     case `clientSessionConnectUnavailable`
     case `clientSessionInvalidated`
     case `clientStreamEndedWithoutResponse`
+    case `clientUnknownCapability`
     case `clientWorkerCrashed`
     case `clientWorkerFileNotFound`
     case `clientWorkerShutdown`
@@ -154,6 +161,7 @@ public enum QvacErrorKind: Sendable, Hashable, CaseIterable {
     case `registryFailedToClose`
     case `registryFailedToConnect`
     case `registryModelNotFound`
+    case `registryStorageFull`
 
     public var name: String {
         switch self {
@@ -169,7 +177,10 @@ public enum QvacErrorKind: Sendable, Hashable, CaseIterable {
         case .`serverCacheDirNotWritable`: "CACHE_DIR_NOT_WRITABLE"
         case .`serverCancelFailed`: "CANCEL_FAILED"
         case .`serverCapabilityNotGranted`: "CAPABILITY_NOT_GRANTED"
+        case .`serverChecksumConflict`: "CHECKSUM_CONFLICT"
+        case .`serverChecksumInvalid`: "CHECKSUM_INVALID"
         case .`serverChecksumUnavailable`: "CHECKSUM_UNAVAILABLE"
+        case .`serverChecksumUnsupportedSource`: "CHECKSUM_UNSUPPORTED_SOURCE"
         case .`serverChecksumValidationFailed`: "CHECKSUM_VALIDATION_FAILED"
         case .`serverCleanupStorageFailed`: "CLEANUP_STORAGE_FAILED"
         case .`serverCompletionFailed`: "COMPLETION_FAILED"
@@ -187,6 +198,8 @@ public enum QvacErrorKind: Sendable, Hashable, CaseIterable {
         case .`serverEndpointProtocolIncompatible`: "ENDPOINT_PROTOCOL_INCOMPATIBLE"
         case .`serverFfmpegNotAvailable`: "FFMPEG_NOT_AVAILABLE"
         case .`serverFileNotFound`: "FILE_NOT_FOUND"
+        case .`serverHfTokenRejected`: "HF_TOKEN_REJECTED"
+        case .`serverHfTokenRequired`: "HF_TOKEN_REQUIRED"
         case .`serverHttpError`: "HTTP_ERROR"
         case .`serverHyperdriveDownloadFailed`: "HYPERDRIVE_DOWNLOAD_FAILED"
         case .`serverImageFileNotFound`: "IMAGE_FILE_NOT_FOUND"
@@ -291,6 +304,7 @@ public enum QvacErrorKind: Sendable, Hashable, CaseIterable {
         case .`clientModelSrcTypeMismatch`: "MODEL_SRC_TYPE_MISMATCH"
         case .`clientModelTypeRequired`: "MODEL_TYPE_REQUIRED"
         case .`clientMultipleSdkInstallations`: "MULTIPLE_SDK_INSTALLATIONS"
+        case .`clientNativeDependencyConflict`: "NATIVE_DEPENDENCY_CONFLICT"
         case .`clientOcrFailed`: "OCR_FAILED"
         case .`clientProfilerInvalidCapacity`: "PROFILER_INVALID_CAPACITY"
         case .`clientReactNativeBareKitUnsupported`: "REACT_NATIVE_BARE_KIT_UNSUPPORTED"
@@ -303,6 +317,7 @@ public enum QvacErrorKind: Sendable, Hashable, CaseIterable {
         case .`clientSessionConnectUnavailable`: "SESSION_CONNECT_UNAVAILABLE"
         case .`clientSessionInvalidated`: "SESSION_INVALIDATED"
         case .`clientStreamEndedWithoutResponse`: "STREAM_ENDED_WITHOUT_RESPONSE"
+        case .`clientUnknownCapability`: "UNKNOWN_CAPABILITY"
         case .`clientWorkerCrashed`: "WORKER_CRASHED"
         case .`clientWorkerFileNotFound`: "WORKER_FILE_NOT_FOUND"
         case .`clientWorkerShutdown`: "WORKER_SHUTDOWN"
@@ -310,6 +325,7 @@ public enum QvacErrorKind: Sendable, Hashable, CaseIterable {
         case .`registryFailedToClose`: "FAILED_TO_CLOSE"
         case .`registryFailedToConnect`: "FAILED_TO_CONNECT"
         case .`registryModelNotFound`: "MODEL_NOT_FOUND"
+        case .`registryStorageFull`: "STORAGE_FULL"
         }
     }
 
@@ -327,7 +343,10 @@ public enum QvacErrorKind: Sendable, Hashable, CaseIterable {
         case .`serverCacheDirNotWritable`: 53203
         case .`serverCancelFailed`: 52408
         case .`serverCapabilityNotGranted`: 53625
+        case .`serverChecksumConflict`: 53019
+        case .`serverChecksumInvalid`: 53018
         case .`serverChecksumUnavailable`: 53017
+        case .`serverChecksumUnsupportedSource`: 53020
         case .`serverChecksumValidationFailed`: 53002
         case .`serverCleanupStorageFailed`: 53207
         case .`serverCompletionFailed`: 52406
@@ -345,6 +364,8 @@ public enum QvacErrorKind: Sendable, Hashable, CaseIterable {
         case .`serverEndpointProtocolIncompatible`: 53627
         case .`serverFfmpegNotAvailable`: 53500
         case .`serverFileNotFound`: 53000
+        case .`serverHfTokenRejected`: 53022
+        case .`serverHfTokenRequired`: 53021
         case .`serverHttpError`: 53003
         case .`serverHyperdriveDownloadFailed`: 53009
         case .`serverImageFileNotFound`: 52413
@@ -449,6 +470,7 @@ public enum QvacErrorKind: Sendable, Hashable, CaseIterable {
         case .`clientModelSrcTypeMismatch`: 50009
         case .`clientModelTypeRequired`: 50008
         case .`clientMultipleSdkInstallations`: 50607
+        case .`clientNativeDependencyConflict`: 50626
         case .`clientOcrFailed`: 50007
         case .`clientProfilerInvalidCapacity`: 50800
         case .`clientReactNativeBareKitUnsupported`: 50620
@@ -461,6 +483,7 @@ public enum QvacErrorKind: Sendable, Hashable, CaseIterable {
         case .`clientSessionConnectUnavailable`: 50210
         case .`clientSessionInvalidated`: 50208
         case .`clientStreamEndedWithoutResponse`: 50003
+        case .`clientUnknownCapability`: 50624
         case .`clientWorkerCrashed`: 50205
         case .`clientWorkerFileNotFound`: 50601
         case .`clientWorkerShutdown`: 50206
@@ -468,6 +491,7 @@ public enum QvacErrorKind: Sendable, Hashable, CaseIterable {
         case .`registryFailedToClose`: 19002
         case .`registryFailedToConnect`: 19001
         case .`registryModelNotFound`: 19003
+        case .`registryStorageFull`: 19005
         }
     }
 
@@ -491,7 +515,10 @@ public enum QvacErrorKind: Sendable, Hashable, CaseIterable {
         "CACHE_DIR_NOT_WRITABLE": [.`serverCacheDirNotWritable`],
         "CANCEL_FAILED": [.`serverCancelFailed`],
         "CAPABILITY_NOT_GRANTED": [.`serverCapabilityNotGranted`],
+        "CHECKSUM_CONFLICT": [.`serverChecksumConflict`],
+        "CHECKSUM_INVALID": [.`serverChecksumInvalid`],
         "CHECKSUM_UNAVAILABLE": [.`serverChecksumUnavailable`],
+        "CHECKSUM_UNSUPPORTED_SOURCE": [.`serverChecksumUnsupportedSource`],
         "CHECKSUM_VALIDATION_FAILED": [.`serverChecksumValidationFailed`],
         "CLEANUP_STORAGE_FAILED": [.`serverCleanupStorageFailed`],
         "COMPLETION_FAILED": [.`serverCompletionFailed`],
@@ -515,6 +542,8 @@ public enum QvacErrorKind: Sendable, Hashable, CaseIterable {
         "FAILED_TO_CONNECT": [.`registryFailedToConnect`],
         "FFMPEG_NOT_AVAILABLE": [.`serverFfmpegNotAvailable`],
         "FILE_NOT_FOUND": [.`serverFileNotFound`],
+        "HF_TOKEN_REJECTED": [.`serverHfTokenRejected`],
+        "HF_TOKEN_REQUIRED": [.`serverHfTokenRequired`],
         "HOST_PREBUILDS_INSTALL_FAILED": [.`clientHostPrebuildsInstallFailed`],
         "HOST_PREBUILDS_INSTALL_REFUSED": [.`clientHostPrebuildsInstallRefused`],
         "HOST_PREBUILDS_MISSING": [.`clientHostPrebuildsMissing`],
@@ -559,6 +588,7 @@ public enum QvacErrorKind: Sendable, Hashable, CaseIterable {
         "MODEL_TYPE_REQUIRED": [.`clientModelTypeRequired`],
         "MODEL_UNLOAD_FAILED": [.`serverModelUnloadFailed`],
         "MULTIPLE_SDK_INSTALLATIONS": [.`clientMultipleSdkInstallations`],
+        "NATIVE_DEPENDENCY_CONFLICT": [.`clientNativeDependencyConflict`],
         "NO_BLOB_FOUND": [.`serverNoBlobFound`],
         "NO_RESPONSE_BODY": [.`serverNoResponseBody`],
         "OCR_FAILED": [.`serverOcrFailed`, .`clientOcrFailed`],
@@ -605,6 +635,7 @@ public enum QvacErrorKind: Sendable, Hashable, CaseIterable {
         "SESSION_NOT_OPEN": [.`serverSessionNotOpen`],
         "SESSION_TOKEN_REJECTED": [.`serverSessionTokenRejected`],
         "SET_CONFIG_FAILED": [.`serverSetConfigFailed`],
+        "STORAGE_FULL": [.`registryStorageFull`],
         "STREAM_ENDED_WITHOUT_RESPONSE": [.`clientStreamEndedWithoutResponse`],
         "TEXT_TO_SPEECH_FAILED": [.`serverTextToSpeechFailed`],
         "TEXT_TO_SPEECH_STREAM_FAILED": [.`serverTextToSpeechStreamFailed`],
@@ -612,6 +643,7 @@ public enum QvacErrorKind: Sendable, Hashable, CaseIterable {
         "TRANSLATION_FAILED": [.`serverTranslationFailed`],
         "TTS_ARTIFACTS_REQUIRED": [.`serverTtsArtifactsRequired`],
         "TTS_REFERENCE_AUDIO_REQUIRED": [.`serverTtsReferenceAudioRequired`],
+        "UNKNOWN_CAPABILITY": [.`clientUnknownCapability`],
         "UNKNOWN_MODEL_TYPE": [.`serverUnknownModelType`],
         "VAD_MODEL_REQUIRED": [.`serverVadModelRequired`],
         "VECTOR_INDEX_FAILED": [.`serverVectorIndexFailed`],

@@ -94,6 +94,10 @@ extension QvacClient {
         try await callTyped(request)
     }
 
+    public func `estimateObjectPose`(_ request: EstimateObjectPoseRequest) async throws -> EstimateObjectPoseResponse {
+        try await callTyped(request)
+    }
+
     public func `finetune`(_ request: FinetuneRequest) async throws -> FinetuneResponse {
         try await callTyped(request)
     }
@@ -182,6 +186,14 @@ extension QvacClient {
         try await callTyped(request)
     }
 
+    public func `segmentImage`(_ request: SegmentImageRequest) async throws -> SegmentImageResponse {
+        try await callTyped(request)
+    }
+
+    public func `setHuggingFaceToken`(_ request: SetHuggingFaceTokenRequest) async throws -> SetHuggingFaceTokenResponse {
+        try await callTyped(request)
+    }
+
     public func `startRpcServer`(_ request: StartRpcServerRequest) async throws -> StartRpcServerResponse {
         try await callTyped(request)
     }
@@ -257,6 +269,7 @@ let ownerOnlyRequestTypes: Set<String> = [
     "mintSessionToken",
     "openSession",
     "resume",
+    "setHuggingFaceToken",
     "startRpcServer",
     "stopRpcServer",
     "suspend",
@@ -282,6 +295,7 @@ let untrackedRequestTypes: Set<String> = [
     "mintSessionToken",
     "openSession",
     "resume",
+    "setHuggingFaceToken",
     "state",
     "stopRpcServer",
     "suspend",
