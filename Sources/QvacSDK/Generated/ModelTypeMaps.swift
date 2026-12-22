@@ -21,6 +21,8 @@ public enum ModelTypeMaps {
         "bci-whispercpp-transcription": "bci",
         "ggml-classification": "classification",
         "ggml-image-embedding": "classification",
+        "ggml-instance-segmentation": "classification",
+        "ggml-object-pose": "classification",
         "ggml-ocr": "ocr",
         "ggml-stereo-depth": "classification",
         "ggml-vla": "vla",
