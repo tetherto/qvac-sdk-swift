@@ -185,7 +185,7 @@ class Flow:
         else:
             body = self.repo.parent / "release-pr-body.md"
             body.write_text("Verified Swift package from " + SOURCE_REPOSITORY + "@" + self.source +
-                            ".\n\nThe release team must review and merge this PR, then dispatch Release again from main with version " + self.version +
+                            ".\n\nThe merge team must review and merge this PR, then dispatch Release again from main with version " + self.version +
                             " to prepare a draft on the merged commit. The release team publishes the draft.\n\nSource: " + SOURCE_REPOSITORY + "@" + self.source + "\n")
             url = command(["gh", "pr", "create", "--repo", REPOSITORY, "--base", "main", "--head", self.branch,
                            "--title", "Release " + self.version, "--body-file", str(body)])
